@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081526">
+  <title>MEHFOOZ — Smart Safety Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">M</span><span><b>MEHFOOZ</b><small>SMART SAFETY NETWORK</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#safety-map"><span>⌖</span> Safety map</a>
+        <a class="nav-link" href="#report"><span>＋</span> Report incident</a>
+        <a class="nav-link" href="#alerts"><span>◉</span> Community alerts <i class="nav-count" id="alertCount">3</i></a>
+      </nav>
+      <div class="side-label second">PERSONAL SAFETY</div>
+      <nav>
+        <a class="nav-link" href="#contacts"><span>♧</span> Trusted contacts</a>
+        <a class="nav-link" href="#guide"><span>✧</span> Safety guide</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Stay prepared.</b><p>Know what to do before an emergency happens.</p><a href="#guide">Explore safety guide →</a></div>
+        <div class="profile"><div class="avatar">G</div><div><b>Guest user</b><small>Community member</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><span class="demo-pill"><i></i> DEMO ENVIRONMENT</span><button class="icon-btn" id="notifBtn" aria-label="Notifications">♧<em></em></button><div class="mini-avatar">G</div></div>
+      </header>
+
+      <section class="content" id="overview">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="live-dot"></span> COMMUNITY SAFETY NETWORK</div><h1>Safety starts <span>together.</span></h1><p class="subhead">A connected community is a safer community. Stay aware, stay prepared.</p></div>
+          <div class="date-chip"><span>◷</span><span id="todayDate">Today</span></div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="sos-card">
+            <div class="sos-orbit orbit-one"></div><div class="sos-orbit orbit-two"></div>
+            <div class="sos-content">
+              <div class="sos-kicker"><span class="pulse"></span> NEED HELP RIGHT NOW?</div>
+              <h2>One tap can<br>start a response.</h2>
+              <p>Use the emergency demo to see how an alert flow works. This prototype does not contact emergency services.</p>
+              <button class="sos-button" id="sosBtn"><span>✦</span> ACTIVATE SOS <b>→</b></button>
+              <div class="sos-foot"><span>⌖ Location sharing preview</span><span>◉ Demo only</span></div>
+            </div>
+            <div class="sos-symbol">+</div>
+          </div>
+          <div class="status-card">
+            <div class="card-heading"><div><span class="eyebrow">YOUR SAFETY SNAPSHOT</span><h3>Community pulse</h3></div><span class="soft-tag">LIVE UI DEMO</span></div>
+            <div class="pulse-number"><strong id="incidentTotal">03</strong><span>sample incidents<br><small>in demo dataset</small></span></div>
+            <div class="metric-list">
+              <div class="metric"><span class="metric-icon amber">⚠</span><span><b>Safety awareness</b><small>Stay alert in your area</small></span><span class="metric-status">ACTIVE</span></div>
+              <div class="metric"><span class="metric-icon teal">⌖</span><span><b>Location services</b><small id="locationStatus">Not connected</small></span><button class="text-action" id="locBtn">Enable</button></div>
+              <div class="metric"><span class="metric-icon blue">♧</span><span><b>Trusted contacts</b><small id="contactSummary">No contacts added</small></span><a class="text-action" href="#contacts">Manage</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" id="safety-map"><div><span class="eyebrow">LOCAL AWARENESS</span><h2>Safety map</h2><p>Explore the map and view clearly labelled sample reports.</p></div><button class="outline-btn" id="locateMap">⌖ Find my location</button></div>
+        <div class="map-layout">
+          <div class="map-card"><div id="map"></div><div class="map-legend"><span><i class="legend-dot red"></i> Demo incident</span><span><i class="legend-dot green"></i> Your location</span><span class="map-note">Sample data — not verified reports</span></div></div>
+          <div class="incident-panel"><div class="panel-title"><b>Nearby demo reports</b><span class="soft-tag">SAMPLE</span></div><div id="incidentList"></div><button class="view-all" id="showAll">View all reports <span>→</span></button></div>
+        </div>
+
+        <div class="two-col">
+          <section class="panel" id="report">
+            <div class="section-head compact"><div><span class="eyebrow">COMMUNITY POWER</span><h2>Report an incident</h2><p>Share a safety concern for this local demo.</p></div><span class="panel-icon">＋</span></div>
+            <form id="reportForm">
+              <label>Incident category<select id="category" required><option value="">Select a category</option><option>Road accident</option><option>Fire hazard</option><option>Medical emergency</option><option>Unsafe area</option><option>Other safety concern</option></select></label>
+              <label>Short description<input id="description" maxlength="100" placeholder="What happened? (max 100 characters)" required></label>
+              <label>Area or landmark<input id="area" maxlength="70" placeholder="e.g. Near a known landmark" required></label>
+              <div class="form-note">ⓘ Reports submitted here stay in this browser session and are not sent to authorities.</div>
+              <button class="primary-btn" type="submit">Submit demo report <span>→</span></button>
+            </form>
+          </section>
+          <section class="panel" id="alerts">
+            <div class="section-head compact"><div><span class="eyebrow">STAY INFORMED</span><h2>Community alerts</h2><p>Example safety notices for the prototype.</p></div><span class="panel-icon">⌁</span></div>
+            <div class="alert-list">
+              <div class="alert-item"><span class="alert-symbol amber-bg">⚠</span><div><b>Weather awareness</b><p>Check local weather advisories before travelling.</p><small>GENERAL REMINDER · DEMO</small></div></div>
+              <div class="alert-item"><span class="alert-symbol blue-bg">⌖</span><div><b>Travel prepared</b><p>Share your route with someone you trust.</p><small>SAFETY TIP · DEMO</small></div></div>
+              <div class="alert-item"><span class="alert-symbol green-bg">✚</span><div><b>Emergency readiness</b><p>Keep important contacts accessible.</p><small>COMMUNITY NOTE · DEMO</small></div></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel contacts-panel" id="contacts">
+          <div class="section-head compact"><div><span class="eyebrow">YOUR SUPPORT CIRCLE</span><h2>Trusted contacts</h2><p>Add people you would want to contact in an emergency.</p></div><span class="panel-icon">♧</span></div>
+          <form id="contactForm" class="contact-form"><input id="contactName" placeholder="Contact name" maxlength="35" required><input id="contactPhone" placeholder="Phone number" type="tel" maxlength="20" required><button class="primary-btn" type="submit">＋ Add contact</button></form>
+          <div id="contactsList" class="contacts-list"><div class="empty-state">No trusted contacts yet. Add someone you trust above.</div></div>
+          <p class="form-note">Contact details are kept only in this page's temporary session. No messages or calls are sent.</p>
+        </section>
+
+        <section class="guide-section" id="guide"><div class="guide-title"><span class="eyebrow">BE READY, NOT AFRAID</span><h2>Small steps. Safer outcomes.</h2><p>Simple reminders that can help you prepare for unexpected situations.</p></div>
+          <div class="guide-grid">
+            <article class="guide-card"><span class="guide-icon coral">✚</span><h3>Medical emergency</h3><p>Contact qualified emergency help. Follow instructions from trained responders and avoid moving someone with a possible serious injury unless there is immediate danger.</p></article>
+            <article class="guide-card"><span class="guide-icon amber">♨</span><h3>Fire safety</h3><p>Leave the area using a safe exit, avoid lifts, and contact local emergency services from a safe location. Never re-enter a building that may be unsafe.</p></article>
+            <article class="guide-card"><span class="guide-icon teal">⌖</span><h3>Personal safety</h3><p>Move toward a well-lit public place when possible. Let a trusted person know where you are and seek help from local authorities if needed.</p></article>
+          </div>
+        </section>
+        <footer><a class="brand footer-brand" href="#"><span class="brand-mark">M</span><span><b>MEHFOOZ</b><small>SMART SAFETY NETWORK</small></span></a><span>Designed for safer communities. <b>Hackathon prototype · v1.0</b></span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="sosModal" aria-hidden="true"><div class="modal"><button class="modal-close" data-close="sosModal">×</button><div class="modal-mark">!</div><span class="eyebrow">SOS DEMONSTRATION</span><h2>Emergency flow preview</h2><p>This is a simulated alert. No emergency service or contact has been notified.</p><div class="modal-steps"><div class="step done"><i>✓</i><span><b>Alert initiated</b><small>Demo action recorded in this page</small></span></div><div class="step" id="sosLocationStep"><i>2</i><span><b>Location status</b><small>Location has not been shared</small></span></div><div class="step"><i>3</i><span><b>Trusted contacts</b><small id="sosContactStatus">No contacts added</small></span></div></div><button class="primary-btn full" data-close="sosModal">Got it</button></div></div>
+  <div class="modal-backdrop" id="notifyModal" aria-hidden="true"><div class="modal"><button class="modal-close" data-close="notifyModal">×</button><div class="modal-mark teal-mark">i</div><h2>You're all caught up</h2><p>This prototype currently displays sample community notices only.</p><button class="primary-btn full" data-close="notifyModal">Close</button></div></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script>
+</body></html>
